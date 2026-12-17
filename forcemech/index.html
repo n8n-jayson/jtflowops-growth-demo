@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forcemech redesign concept: folding electric wheelchairs</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<header id="top"></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="copy"><h1>Folding electric wheelchairs from 25 lb</h1>
+<p class="lead">The Ultralite G20 PRO lifts into a car trunk, supports up to 300 lb and goes 12 miles on a charge. $2,999 in the Christmas sale.</p>
+<div class="row"><a class="btn btn-y" href="#finder">Find my chair</a><a class="btn" href="product.html?id=g20-pro">See the G20 PRO</a></div></div>
+<img src="https://www.forcemech.com/_next/image?url=https%3A%2F%2Fr2bucket.forcemech.com%2Fmedia%2Fg20-pro-new-first-image.jpg&w=1080&q=75" alt="Ultralite G20 PRO folding electric wheelchair in blue" fetchpriority="high"></div></div>
+<div class="wrap facts"><p><b>5-year frame warranty</b> and 30-day returns</p><p><b>300+ dealer locations</b> where you can try one first</p><p><b>2026 Gold A’ Design Award</b> for the G20 PRO</p></div>
+<section id="finder" class="ground"><div class="wrap finder"><div class="head"><h2>Find your chair in three questions</h2><p class="lead">Nine models is a lot to compare. Answer three questions and see the one that fits, with the reason why.</p><img class="side" loading="lazy" src="https://r2bucket.forcemech.com/storefront-images/g20-pro-outdoor-dining.jpg" alt="A man sitting in the G20 PRO at a restaurant terrace"></div>
+<form class="panel" id="quiz"><fieldset><legend>How much weight should it support?</legend><div class="opts"><label><input type="radio" name="w" value="300" required> Up to 300 lb</label><label><input type="radio" name="w" value="400"> 301 to 400 lb</label></div></fieldset>
+<fieldset><legend>Where will it be used most?</legend><div class="opts"><label><input type="radio" name="u" value="travel" required> Trips, flights and car rides</label><label><input type="radio" name="u" value="rough"> Grass, gravel and long days out</label></div></fieldset>
+<fieldset><legend>Would a scooter work too?</legend><div class="opts"><label><input type="radio" name="s" value="no" required> No, it should be a wheelchair</label><label><input type="radio" name="s" value="yes"> Yes, steering handlebars is fine</label></div></fieldset>
+<button class="btn btn-y full">Show my match</button></form></div></section>
+<section id="chairs"><div class="wrap"><div class="head"><h2>Electric wheelchairs</h2></div><div class="grid" id="g-chair"></div></div></section>
+<section class="ground"><div class="wrap"><div class="photos">
+<div><img loading="lazy" src="https://r2bucket.forcemech.com/storefront-images/g20-pro-folding-car-loading.jpg" alt="A man folding the G20 PRO beside an open car trunk"><h3>Folds in one piece for the car</h3><p>Folded, the G20 PRO is 10 inches thick, so it stands up beside the luggage.</p></div>
+<div><img loading="lazy" src="https://r2bucket.forcemech.com/media/fanghuasuo2.webp" alt="A man riding a Forcemech wheelchair along a boardwalk"><h3>Built for a full day out</h3><p>12 miles on one charge, and the battery comes out so it can charge indoors.</p></div>
+<div><img loading="lazy" src="https://r2bucket.forcemech.com/storefront-images/g20-pro-remote-assist.jpg" alt="A companion driving the wheelchair with a remote"><h3>A companion can steer it</h3><p>The optional Bluetooth controller moves the chair when the rider needs a break.</p></div>
+<div><img loading="lazy" src="https://r2bucket.forcemech.com/media/suoche.webp" alt="The G20 PRO parked on a city sidewalk"><h3>Holds when you let go</h3><p>Automatic braking stops the chair when the joystick is released.</p></div></div></div></section>
+<section id="compare"><div class="wrap"><div class="head"><h2>Compare the three chairs with full specs</h2></div><div class="scroll"><table id="cmp"></table></div></div></section>
+<section id="scooters" class="ground"><div class="wrap"><div class="head"><h2>Mobility scooters</h2></div><div class="grid" id="g-scooter"></div></div></section>
+<section id="questions"><div class="wrap finder"><h2>Questions before you order</h2><div>
+<details open><summary>Can I return it?</summary><p>Yes, within 30 days. Restocking fees may apply to used items.</p></details>
+<details><summary>Can I pay monthly or with HSA/FSA funds?</summary><p>Forcemech offers Affirm, Shop Pay and HSA/FSA payments through Truemed at its real checkout.</p></details>
+<details><summary>Can I fly with the battery?</summary><p>The G20 battery is listed as FAA-compliant. Airlines set their own rules, so check with yours before you travel.</p></details>
+<details><summary>Can I try one in person?</summary><p>More than 300 dealer locations carry Forcemech. The dealer finder is on forcemech.com.</p></details></div></div></section>
+<section class="close"><div class="wrap"><h2>Not sure which chair fits?</h2><a class="btn" href="#finder">Find my chair</a></div></section>
+</main>
+<footer id="foot"></footer>
+<script>
+function card(p){return '<a class="card" href="product.html?id='+p.id+'"><img loading="lazy" src="'+p.img+'" alt="'+p.name+'"><div><h3>'+p.name+'</h3><p>'+p.line+'</p><p class="price">'+m(p.price)+(p.was?'<s>'+m(p.was)+'</s>':'')+'</p></div></a>'}
+['chair','scooter'].forEach(function(k){document.getElementById('g-'+k).innerHTML=PRODUCTS.filter(function(p){return p.kind===k}).map(card).join('')});
+var C=['g20-pro','navigator-pro','g10'].map(byId),keys=Object.keys(C[0].spec);
+document.getElementById('cmp').innerHTML='<thead><tr><td></td>'+C.map(function(p){return '<th scope="col">'+p.name+'</th>'}).join('')+'</tr></thead><tbody><tr><th scope="row">Price</th>'+C.map(function(p){return '<td>'+m(p.price)+'</td>'}).join('')+'</tr>'+keys.map(function(k){return '<tr><th scope="row">'+k+'</th>'+C.map(function(p){return '<td>'+p.spec[k]+'</td>'}).join('')+'</tr>'}).join('')+'<tr><th scope="row"></th>'+C.map(function(p){return '<td><a class="btn sm" href="product.html?id='+p.id+'">See '+p.name.replace('Ultralite ','')+'</a></td>'}).join('')+'</tr></tbody>';
+Demo.track('forcemech','visit');
+var q=document.getElementById('quiz');
+q.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(q),heavy=d.get('w')==='400',rough=d.get('u')==='rough',id,why;
+ if(heavy){id='navigator-pro';why='It is listed for riders up to 400 lb. The Ultralite chairs stop at 300 lb.'}
+ else if(d.get('s')==='yes'){id=rough?'liberty':'pathmate';why=rough?'It has solid tires, a padded seat and up to 15 miles of range.':'It weighs 41 lb and folds, so it travels well.'}
+ else if(rough){id='navigator-pro';why='It is built for rough ground and goes up to 18 miles on two batteries.'}
+ else{id='g20-pro';why='It is 25 lb without the battery and folds to 10 inches thick.'}
+ var p=byId(id);Demo.track('forcemech','lead',{item:p.name});
+ q.innerHTML='<div class="match" tabindex="-1"><h3>Your match: '+p.name+'</h3><img src="'+p.img+'" alt="'+p.name+'"><p>'+why+'</p><p class="price">'+m(p.price)+'<s>'+m(p.was)+'</s></p><a class="btn btn-y full" href="product.html?id='+id+'">See the '+p.name+'</a><button type="button" class="text-btn" onclick="location.reload()">Start again</button></div>';
+ q.firstChild.focus({preventScroll:true});q.scrollIntoView({block:'center'});Demo.strip('forcemech','lead')});
+</script></body></html>

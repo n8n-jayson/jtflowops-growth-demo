@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<header id="top"></header>
+<main id="main">
+<div class="wrap pdp"><div class="pic"><img id="pic" alt=""></div><div class="buy"><h1 id="name"></h1><p class="lead" id="line"></p><p class="price" id="price"></p>
+<button class="btn btn-y full" id="buy">Order this chair</button>
+<ul class="ticks"><li>30-day returns</li><li>5-year frame warranty</li><li>Monthly payments and HSA/FSA at the real checkout</li></ul><dl id="spec"></dl></div></div>
+</main>
+<footer id="foot"></footer>
+<script>
+var p=byId(new URLSearchParams(location.search).get('id'));document.title=p.name+', Forcemech redesign concept';
+pic.src=p.img;pic.alt=p.name;document.getElementById('name').textContent=p.name;line.textContent=p.line;price.innerHTML=m(p.price)+(p.was?'<s>'+m(p.was)+'</s>':'');
+buy.textContent='Order the '+p.name;spec.innerHTML=Object.keys(p.spec||{}).map(function(k){return '<dt>'+k+'</dt><dd>'+p.spec[k]+'</dd>'}).join('');if(!p.spec)spec.remove();
+if(p.kind==='scooter')document.querySelectorAll('.ticks li')[1].remove();
+Demo.track('forcemech','product',{item:p.name});
+buy.onclick=function(){Demo.order('forcemech',{no:'DEMO-'+(1000+Math.floor(Math.random()*9000)),lines:[{id:p.id,name:p.name,price:p.price,img:p.img}]});Demo.go('forcemech','checkout_start',{item:p.name,value:p.price},'checkout.html')};
+</script></body></html>

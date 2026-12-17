@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<header id="top" data-simple></header>
+<main id="main">
+<div class="wrap offer"><div class="steps"><span class="done">Order placed</span><span class="done">Add to your order</span><span class="done">Finished</span></div><div class="done-grid"><div><h1>Thank you, the demo order is in</h1><p class="lead" style="margin:20px 0 28px">Order <b id="no"></b>. On the live store, this is what the customer would be told to expect.</p>
+<ol class="next"><li><b>A confirmation email</b><span>Sent within a minute, with the order and the receipt.</span></li><li><b>A tracking link</b><span>Sent when the chair leaves the warehouse.</span></li><li><b>A setup guide and video</b><span>Sent before the box arrives, so the first ride goes well.</span></li><li><b>A check-in call</b><span>A mobility specialist calls a week after delivery.</span></li></ol></div><aside class="sum" id="sum"></aside></div></div>
+</main>
+<footer id="foot"></footer>
+<script>
+var o=Demo.order('forcemech')||{no:'DEMO-1000',lines:[{id:'g20-pro',name:byId('g20-pro').name,price:2999,img:G20}]};
+function total(){return o.lines.reduce(function(a,l){return a+l.price},0)}
+function sumHTML(t){return '<h2 style="font-size:26px;margin:0 0 8px">'+t+'</h2>'+o.lines.map(function(l){return '<div class="line"><img src="'+l.img+'" alt=""><b>'+l.name+'</b><span>'+m(l.price)+'</span></div>'}).join('')+'<div class="tot big"><span>Total</span><span>'+m(total())+'</span></div><p class="small" style="margin-top:10px">Tax and shipping are left out of this demo.</p>'}
+var ultra=/^g/.test(o.lines[0].id);
+document.getElementById('no').textContent=o.no;sum.innerHTML=sumHTML('Order summary');
+</script></body></html>

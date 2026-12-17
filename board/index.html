@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live sales and marketing board (demo)</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css"><script src="../shared/demo.js"></script></head><body class="viz-root">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><div><h1>Sales and marketing board</h1><p>Sample data plus live clicks from this demo. These are not Forcemech’s real numbers.</p></div><a href="../index.html">All demos</a></div></header>
+<main id="main" class="wrap">
+<div class="bar"><div class="seg" id="brand" role="group" aria-label="Website"><button data-v="forcemech" aria-pressed="true">Forcemech concept</button><button data-v="roofing" aria-pressed="false">Roofing sample</button></div>
+<div class="seg" id="range" role="group" aria-label="Period"><button data-v="7" aria-pressed="false">7 days</button><button data-v="30" aria-pressed="true">30 days</button></div><span class="live"><i></i>Updates when someone clicks on the demo sites</span><button class="plain" id="reset">Clear demo clicks</button></div>
+<section class="tiles" id="tiles" aria-label="Key numbers"></section>
+<div class="cols"><section class="card wide"><h2 id="rt">Revenue per day</h2><div id="rev"></div></section>
+<section class="card"><h2>Live activity</h2><ol id="feed" aria-live="polite"></ol></section></div>
+<div class="cols even"><section class="card"><h2>From visit to order</h2><div id="fun"></div></section><section class="card"><h2>Where visitors come from</h2><div id="src"></div></section></div>
+<section class="card"><div class="between"><div><h2>Social posts, next two weeks</h2><p id="cover"></p></div><div class="legend"><span class="st ok">Approved</span><span class="st wait">Needs approval</span><span class="st fix">Sent back</span></div></div><div id="cal"></div></section>
+<section class="card"><h2>Team scorecard, this week</h2><p>Sample scores for the eight-person team. Turnaround counts from when the request came in, not from when it was assigned.</p><div class="scroll"><table id="team"></table></div></section>
+</main><dialog id="dlg"></dialog><div id="tip" role="status"></div><script src="board.js"></script></body></html>

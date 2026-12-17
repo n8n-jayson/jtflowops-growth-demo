@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One smaller offer</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<header id="top" data-simple></header>
+<main id="main">
+<div class="wrap offer"><div class="steps"><span class="done">Order placed</span><span class="now">Add to your order</span><span class="">Finished</span></div><div class="offer-in"><div><h1>Protect the chair when you travel</h1><p class="lead">The travel bag covers the folded chair in a car trunk or at the airport. It is $20 less with your order.</p><p class="price" id="pr" style="font-size:32px"></p>
+<div><button class="btn btn-y full" id="yes"></button><button class="text-btn" id="no">No thanks, finish my order</button></div></div><img class="shot prod" id="im" alt="Black Forcemech travel bag"></div></div>
+</main>
+<footer id="foot"></footer>
+<script>
+var o=Demo.order('forcemech')||{no:'DEMO-1000',lines:[{id:'g20-pro',name:byId('g20-pro').name,price:2999,img:G20}]};
+function total(){return o.lines.reduce(function(a,l){return a+l.price},0)}
+function sumHTML(t){return '<h2 style="font-size:26px;margin:0 0 8px">'+t+'</h2>'+o.lines.map(function(l){return '<div class="line"><img src="'+l.img+'" alt=""><b>'+l.name+'</b><span>'+m(l.price)+'</span></div>'}).join('')+'<div class="tot big"><span>Total</span><span>'+m(total())+'</span></div><p class="small" style="margin-top:10px">Tax and shipping are left out of this demo.</p>'}
+var ultra=/^g/.test(o.lines[0].id);
+var a=ADDONS.bag;im.src=a.img;pr.innerHTML=m(a.price)+'<s>'+m(a.was)+'</s>';yes.textContent='Add it for '+m(a.price);
+yes.onclick=function(){o.lines.push(a);Demo.order('forcemech',o);Demo.go('forcemech','downsell_yes',{item:a.name,value:a.price},'thank-you.html')};
+no.onclick=function(){Demo.go('forcemech','downsell_no',{item:a.name},'thank-you.html')};
+</script></body></html>

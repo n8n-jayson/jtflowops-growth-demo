@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo checkout</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<header id="top" data-simple></header>
+<main id="main">
+<div class="wrap check"><form id="f"><h1>Checkout</h1><button type="button" class="btn sm" id="fill">Fill in sample details</button>
+<h2>Contact</h2><div class="fields"><label>Full name<input type="text" name="n" required autocomplete="off"></label><label>Phone<input type="tel" name="p" autocomplete="off"></label><label class="w">Email<input type="email" name="e" required autocomplete="off"></label></div>
+<h2>Delivery address</h2><div class="fields"><label class="w">Street<input type="text" name="s" required autocomplete="off"></label><label>City<input type="text" name="c" required autocomplete="off"></label><label>State<input type="text" name="st" required autocomplete="off"></label></div>
+<h2>Payment</h2><div class="pay"><b>Demo payment, no card needed</b>The real store would show card, Affirm, Shop Pay and HSA/FSA options here.</div>
+<button class="btn btn-y full">Place demo order</button></form><aside class="sum" id="sum"></aside></div>
+</main>
+<footer id="foot"></footer>
+<script>
+var o=Demo.order('forcemech')||{no:'DEMO-1000',lines:[{id:'g20-pro',name:byId('g20-pro').name,price:2999,img:G20}]};
+function total(){return o.lines.reduce(function(a,l){return a+l.price},0)}
+function sumHTML(t){return '<h2 style="font-size:26px;margin:0 0 8px">'+t+'</h2>'+o.lines.map(function(l){return '<div class="line"><img src="'+l.img+'" alt=""><b>'+l.name+'</b><span>'+m(l.price)+'</span></div>'}).join('')+'<div class="tot big"><span>Total</span><span>'+m(total())+'</span></div><p class="small" style="margin-top:10px">Tax and shipping are left out of this demo.</p>'}
+var ultra=/^g/.test(o.lines[0].id);
+sum.innerHTML=sumHTML('Your order');
+fill.onclick=function(){var v={n:'Sample Customer',p:'555 0100',e:'customer@example.com',s:'Sample Street',c:'Katy',st:'Texas'};for(var k in v)f.elements[k].value=v[k]};
+f.onsubmit=function(e){e.preventDefault();Demo.order('forcemech',o);Demo.go('forcemech','order',{item:o.lines[0].name,value:o.lines[0].price},'upsell.html')};
+</script></body></html>
