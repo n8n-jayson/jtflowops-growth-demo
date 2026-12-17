@@ -1,34 +1,28 @@
-/* Names, prices and specs copied from forcemech.com on Dec 17, 2026. Photos load from Forcemech's own image server. */
-var R2 = 'https://r2bucket.forcemech.com/';
-var G20 = 'https://www.forcemech.com/_next/image?url=https%3A%2F%2Fr2bucket.forcemech.com%2Fmedia%2Fg20-pro-new-first-image.jpg&w=1080&q=75';
+/* Names, prices and specs read from forcemech.com on December 17, 2026. Photos and videos load from Forcemech's own servers.
+   This file is shared: the website reads it, and backend/server.js reads it to check every price. */
+var FM = 'https://www.forcemech.com', R2 = 'https://r2bucket.forcemech.com/', SI = R2 + 'storefront-images/', HP = FM + '/images/homepage/';
+var G = FM + '/images/g20-pro-seo/carbon-fiber-electric-wheelchair-forcemech-ultralite-g20-pro-';
 var PRODUCTS = [
-  { id: 'g20-pro', name: 'Ultralite G20 PRO', kind: 'chair', sub: 'Carbon fiber folding wheelchair', price: 2999, was: 3599, img: G20, best: 'Lightest chair with specs listed', line: '25 lb without the battery, with side lights and a 300 Wh battery.',
-    spec: { 'Weight without battery': '25 lb', 'Supports up to': '300 lb', 'Range': '12 miles', 'Top speed': '4.5 mph', 'Folded size': '29 × 10 × 28 in', 'Battery': '24V 12.5Ah, removable' } },
-  { id: 'navigator-pro', name: 'Navigator PRO', kind: 'chair', sub: 'All-terrain folding wheelchair', price: 2598, was: 3399, img: R2 + 'storefront-images/navigator-pro-blue-wheelchair.webp', best: 'Highest weight capacity listed', line: 'Supports 400 lb and goes up to 18 miles on two batteries.',
-    spec: { 'Weight without battery': '52 lb', 'Supports up to': '400 lb', 'Range': 'Up to 18 miles', 'Top speed': '4.5 mph', 'Folded size': '24 × 14 × 31 in', 'Battery': 'Two 24V 6.6Ah' } },
-  { id: 'g10', name: 'Ultralite G10', kind: 'chair', sub: 'Classic carbon fiber wheelchair', price: 2799, was: 3999, img: R2 + 'storefront-images/ultralite-g10-blue-wheelchair.webp', line: 'The classic Ultralite, 25.8 lb without the battery.',
-    spec: { 'Weight without battery': '25.8 lb', 'Supports up to': '300 lb', 'Range': '10 miles', 'Top speed': '4 mph', 'Folded size': '29 × 12 × 28 in', 'Battery': '24V 10Ah lithium' } },
-  { id: 'g20', name: 'Ultralite G20', kind: 'chair', sub: 'Carbon fiber travel wheelchair', price: 2799, was: 3999, img: R2 + 'media/g20-blue-2.webp', line: 'Carbon fiber frame and a battery made for air and cruise travel.' },
-  { id: 'carbon-f1', name: 'Carbon F1', kind: 'chair', sub: 'Quick-folding carbon fiber wheelchair', price: 2598, was: 3599, img: R2 + 'storefront-images/carbon-f1-blue-power-wheelchair.webp', line: '33 lb without the battery.', spec: { 'Weight without battery': '33 lb' } },
-  { id: 'ark', name: 'ARK', kind: 'chair', sub: 'Full-comfort power wheelchair', price: 6999, was: 9999, img: R2 + 'storefront-images/electric-wheelchair-forcemech-ark-white-2.webp', line: 'The top of the Forcemech range.' },
-  { id: 'liberty', name: 'Liberty', kind: 'scooter', sub: 'Four-wheel mobility scooter', price: 1349, was: 2349, img: R2 + 'storefront-images/mobility-scooter-forcemech-liberty-blue-3.webp', line: 'Padded seat, solid tires and up to 15 miles of range.', spec: { 'Range': 'Up to 15 miles', 'Top speed': '5 mph', 'Transport': 'Splits into 3 parts' } },
-  { id: 'pathmate', name: 'PathMate', kind: 'scooter', sub: 'Folding travel scooter', price: 2149, was: 3099, img: R2 + 'storefront-images/mobility-scooter-forcemech-pathmate-gray-4.webp', line: '41 lb, folds quickly and runs on solid tires.', spec: { 'Weight': '41 lb' } },
-  { id: 'traveler', name: 'Traveler', kind: 'scooter', sub: 'Folding travel scooter', price: 2999, img: R2 + 'storefront-images/traveler-blue-scooter.webp', line: 'Swappable battery, headlight and brake light.', spec: { 'Battery': '10Ah lithium, swappable' } }
+  { id: 'g20-pro', name: 'Ultralite G20 PRO', short: 'G20 PRO', kind: 'chair', tag: 'Flagship', sub: 'Carbon fiber folding wheelchair', price: 2999, was: 3599, img: G + 'blue-front.webp', photo: HP + 'folding-electric-wheelchair-forcemech-ultralite-g20-pro-city-window-sunset-square.webp', line: '25 lb without the battery, with side lights and a brake light.',
+    colors: [
+      { id: 'blue', name: 'Sapphire Azure Blue', hex: '#2c48c9', img: G + 'blue-front.webp' }, { id: 'black', name: 'Midnight Carbon Black', hex: '#26282a', img: G + 'black-gold-front.webp' },
+      { id: 'purple', name: 'Imperial Violet Purple', hex: '#6d2fa3', img: G + 'purple-front.jpg' }, { id: 'red', name: 'Crimson Forge Red', hex: '#a3252f', img: G + 'red-front.jpg' }],
+    gallery: [SI + 'g20-pro-folding-car-loading.jpg', R2 + 'media/fanghuasuo2.webp', R2 + 'media/suoche.webp', SI + 'g20-pro-outdoor-dining.jpg'],
+    s: { weight: 25, cap: 300, range: 12, speed: 4.5, folded: '29 × 10 × 28 in', battery: '24V 12.5Ah, removable', seat: '18 in' } },
+  { id: 'navigator-pro', name: 'Navigator PRO', short: 'Navigator PRO', kind: 'chair', tag: 'All-terrain', sub: 'All-terrain folding wheelchair', price: 2598, was: 3399, img: SI + 'navigator-pro-blue-wheelchair.webp', photo: HP + 'foldable-power-wheelchair-forcemech-navigator-pro-mountain-path-square.webp', line: 'Supports 400 lb and goes up to 18 miles on two batteries.', s: { weight: 52, cap: 400, range: 18, speed: 4.5, folded: '24 × 14 × 31 in', battery: 'Two 24V 6.6Ah' } },
+  { id: 'g20', name: 'Ultralite G20', short: 'G20', kind: 'chair', tag: 'Travel', sub: 'Carbon fiber travel wheelchair', price: 2799, was: 3999, img: R2 + 'media/g20-blue-2.webp', photo: HP + 'portable-electric-wheelchair-forcemech-ultralite-g20-purple-glass-building-plaza-square.webp', line: '25 lb without the battery, with a 12-mile range.', s: { weight: 25, cap: 300, range: 12, speed: 4.5, folded: '29 × 10 × 28 in', battery: '24V 12.5Ah', seat: '18 in' } },
+  { id: 'carbon-f1', name: 'Carbon F1', short: 'Carbon F1', kind: 'chair', tag: 'The original', sub: 'Carbon fiber folding wheelchair', price: 2598, was: 3599, img: SI + 'carbon-f1-blue-power-wheelchair.webp', line: 'Forcemech’s first carbon fiber chair, with a removable battery.', s: { weight: 33, cap: 300, range: 10, speed: 4, folded: '28 × 24 × 13 in', battery: '24V 10Ah, removable' } },
+  { id: 'ark', name: 'ARK', short: 'ARK', kind: 'chair', tag: 'Luxury', sub: 'Full-comfort power wheelchair', price: 6999, was: 9999, img: SI + 'electric-wheelchair-forcemech-ark-white-2.webp', line: 'A headrest, a wide 19-inch seat and up to 15 miles of range.', s: { weight: 90, cap: 330, range: 15, speed: 4, battery: '24V 16Ah lithium', seat: '19 in' } },
+  { id: 'pathmate', name: 'PathMate', short: 'PathMate', kind: 'scooter', tag: 'Folding', sub: 'Folding mobility scooter', price: 2149, was: 3099, img: SI + 'mobility-scooter-forcemech-pathmate-gray-4.webp', photo: HP + 'mobility-scooter-forcemech-pathmate-coastal-path-dusk-square.webp', line: '41 lb, folds quickly and runs on solid tires.', s: { weight: 41, cap: 300, range: 15, speed: 4, battery: 'Two 12Ah' } },
+  { id: 'liberty', name: 'Liberty', short: 'Liberty', kind: 'scooter', tag: 'Best price', sub: 'Four-wheel mobility scooter', price: 1349, was: 2349, img: SI + 'mobility-scooter-forcemech-liberty-blue-3.webp', line: 'Padded seat, front basket and up to 15 miles of range.', s: { weight: 78, cap: 310, range: 15, speed: 5, folded: 'Splits into 3 parts', battery: 'Two 12Ah' } },
+  { id: 'traveler', name: 'Traveler', short: 'Traveler', kind: 'scooter', tag: 'Compact', sub: 'Folding travel scooter', price: 2999, img: SI + 'traveler-blue-scooter.webp', line: 'Swappable battery, headlight and brake light.', s: { weight: 38, cap: 275, range: 6.2, speed: 4.35, folded: '40 × 18 × 16.5 in', battery: '10Ah, swappable' } },
+  { id: 'g10', name: 'Ultralite G10', short: 'G10', kind: 'chair', tag: 'Out of stock', out: true, sub: 'Classic carbon fiber wheelchair', price: 2799, was: 3999, img: SI + 'ultralite-g10-blue-wheelchair.webp', line: 'The classic Ultralite. Out of stock, so look at the G20 instead.', s: { weight: 25.8, cap: 300, range: 10, speed: 4, folded: '29 × 12 × 28 in', battery: '24V 10Ah lithium' } }
 ];
 var ADDONS = {
-  battery: { name: 'Additional ForceMax battery', price: 499, was: 729, img: R2 + 'storefront-images/forcemax-replacement-battery.webp' },
-  bag: { name: 'Powerchair travel bag', price: 159, was: 179, img: R2 + 'media/fm-website-powerchair-travel-front-20261102.webp' },
-  cane: { name: 'GlowGuard Premium folding cane', price: 49, was: 69, img: R2 + 'storefront-images/glowguard-premium-matte-walking-cane.png' }
+  battery: { id: 'battery', name: 'Additional ForceMax battery', price: 499, was: 729, img: SI + 'forcemax-replacement-battery.webp' },
+  bag: { id: 'bag', name: 'Powerchair travel bag', price: 159, was: 179, img: R2 + 'media/fm-website-powerchair-travel-front-20261102.webp' },
+  cane: { id: 'cane', name: 'GlowGuard Premium folding cane', price: 49, was: 69, img: SI + 'glowguard-premium-matte-walking-cane.png' }
 };
+var SPECS = [['weight', 'Weight without battery', ' lb', 'low'], ['cap', 'Supports up to', ' lb', 'high'], ['range', 'Range per charge', ' miles', 'high'], ['speed', 'Top speed', ' mph', ''], ['folded', 'Folded size', '', ''], ['battery', 'Battery', '', ''], ['seat', 'Seat width', '', '']];
 function byId(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0] || PRODUCTS[0]; }
-var m = Demo.money;
-/* Shared header and footer */
-document.addEventListener('DOMContentLoaded', function () {
-  var h = document.getElementById('top'), simple = h.hasAttribute('data-simple');
-  h.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="demo-bar"><div class="wrap"><span><b>Redesign concept for Forcemech.</b> Demo only, no orders are taken. The real store is forcemech.com.</span><a href="../index.html">All demos</a></div></div>' +
-    '<div class="nav"><div class="wrap"><a class="logo" href="index.html">FORCEMECH</a>' + (simple ? '<span class="secure">Demo checkout</span>' :
-    '<nav aria-label="Main"><a href="index.html#chairs">Wheelchairs</a><a href="index.html#scooters">Scooters</a><a href="index.html#compare">Compare</a><a href="index.html#questions">Questions</a></nav><a class="btn btn-y sm" href="index.html#finder">Find my chair</a>') + '</div></div>';
-  var f = document.getElementById('foot');
-  if (f) f.innerHTML = '<div class="wrap"><a class="logo" href="index.html">FORCEMECH</a><p>Folding electric wheelchairs and scooters, based in Katy, Texas.</p><p class="small">Redesign concept by JT FlowOps. Product names, photos, prices and specs belong to Forcemech International LLC and were taken from forcemech.com on December 17, 2026. This page takes no orders.</p></div>';
-  Demo.flush();
-});
+if (typeof module !== 'undefined') module.exports = { PRODUCTS: PRODUCTS, ADDONS: ADDONS };

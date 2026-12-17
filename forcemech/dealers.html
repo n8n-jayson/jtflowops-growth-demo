@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a Forcemech dealer, redesign concept</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://www.forcemech.com"><link rel="preconnect" href="https://r2bucket.forcemech.com">
+<link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
+<script src="../shared/demo.js"></script><script src="data.js"></script><script src="geo.js"></script><script src="ui.js"></script></head><body>
+<header id="top"></header>
+<main id="main">
+<div class="wrap" style="padding-top:44px"><h1 style="font-size:clamp(38px,4.4vw,60px)">Find a Forcemech dealer</h1><p class="lead" style="margin-top:12px">Search by ZIP code, city or state, then book a test drive. This demo holds 20 of the 300+ dealers.</p><form class="find" id="zf"><input type="text" name="q" aria-label="ZIP code, city or state" placeholder="ZIP code, city or state" autocomplete="off"><button class="btn btn-y">Search dealers</button><button type="button" class="btn" id="loc">Use my location</button></form><p id="msg" role="status" style="min-height:30px;margin-bottom:20px"></p></div>
+<div class="wrap dpage"><ol class="dlist" id="list"></ol><div class="mapbox"><div id="map"></div></div></div>
+<section class="ground" id="book"><div class="wrap finder"><div class="head"><h2>Book a test drive</h2><p class="lead" id="bt">Pick a dealer above, or send a request for the Abilities Expo in Long Beach.</p></div><form class="panel" id="bf"><div class="fields"><label class="w">Where<select name="d" style="font:400 19px Barlow;height:54px;border:2px solid #b9c0c5;border-radius:8px;padding:0 12px;background:#fff;color:inherit;width:100%"></select></label><label class="w">Model to try<select name="p" style="font:400 19px Barlow;height:54px;border:2px solid #b9c0c5;border-radius:8px;padding:0 12px;background:#fff;color:inherit;width:100%"></select></label><label>Your name<input type="text" name="n" required autocomplete="off"></label><label>Phone or email<input type="text" name="c" required autocomplete="off"></label><button class="btn btn-y w">Request a demo test drive</button></div></form></div></section>
+</main>
+<footer id="foot"></footer>
+<script>
+var $=function(i){return document.getElementById(i)},res;$('map').innerHTML=mapSVG('umap lightmap');var f=$('zf'),bf=$('bf');
+bf.elements.d.innerHTML='<option>Abilities Expo Los Angeles, January 14 to 16</option>'+DEALERS.map(function(d){return '<option>'+d.name+', '+d.city+', '+d.state+'</option>'}).join('');bf.elements.p.innerHTML=PRODUCTS.filter(function(p){return !p.out}).map(function(p){return '<option>'+p.name+'</option>'}).join('');
+function key(d){return DEALERS.findIndex(function(x){return x.name===d.name&&x.city===d.city})}
+function draw(l){$('list').innerHTML=l.map(function(d){return '<li data-d="'+key(d)+'"><h3>'+d.name+(d.mi?'<span>'+d.mi+' mi</span>':'')+'</h3><p>'+d.city+', '+d.state+'</p><div class="row"><button class="btn btn-y sm" data-b>Book a test drive</button><a class="btn sm" href="tel:+1'+d.phone.replace(/\D/g,'')+'">'+d.phone+'</a></div></li>'}).join('')}
+function pick(i,sc){document.querySelectorAll('[data-d]').forEach(function(e){e.classList.toggle('on',+e.dataset.d===i)});if(sc){var l=$('list').querySelector('[data-d="'+i+'"]');if(l)l.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}}
+function me(at,d){document.querySelector('.me').innerHTML=at?(d?'<path d="M'+at[2]+' '+at[3]+'L'+d.x+' '+d.y+'"/>':'')+'<circle cx="'+at[2]+'" cy="'+at[3]+'" r="9"/>':''}
+function run(q){var r=findDealers(q),t;if(!q){draw(DEALERS);me();$('msg').textContent='Showing all '+DEALERS.length+' dealers in this demo.';return}
+if(r.kind==='zip'){draw(r.list);me(r.at,r.list[0]);pick(key(r.list[0]));t='Closest to '+q+': '+r.list[0].name+', about '+r.list[0].mi+' miles away.'}else if(r.list.length){draw(r.list);me();pick(key(r.list[0]));t=r.list.length+(r.list.length===1?' dealer':' dealers')+' in '+(r.name||q)+'.'}else{draw(DEALERS);me();pick(-1);t=r.kind==='badzip'?'Check the ZIP code. It should be 5 digits, like 77449.':r.kind==='state'?'This demo has no dealer in '+r.name+'. Try a ZIP code to see the closest one.':'No match for “'+q+'”. Try a ZIP code to see the closest dealers.'}
+$('msg').textContent=t}
+f.onsubmit=function(e){e.preventDefault();run(f.elements.q.value.trim())};
+$('list').onclick=function(e){var l=e.target.closest('[data-d]');if(!l||e.target.closest('a'))return;pick(+l.dataset.d);if(e.target.closest('[data-b]')){bf.elements.d.selectedIndex=+l.dataset.d+1;$('book').scrollIntoView({behavior:RM?'auto':'smooth'});bf.elements.n.focus({preventScroll:true})}};
+document.querySelector('.pins').onclick=function(e){if(e.target.dataset.d){if(!$('list').querySelector('[data-d="'+e.target.dataset.d+'"]'))draw(DEALERS);pick(+e.target.dataset.d,1)}};
+$('loc').onclick=function(){$('msg').textContent='Asking your browser for your location.';if(!navigator.geolocation)return $('msg').textContent='This browser can’t share a location. Type a ZIP code.';navigator.geolocation.getCurrentPosition(function(g){var a=g.coords.latitude,o=g.coords.longitude,b=null,bd=1e9;for(var z in ZIP3){var k=miles(a,o,ZIP3[z][0],ZIP3[z][1]);if(k<bd){bd=k;b=z}}if(bd>250){$('msg').textContent='You look to be outside the United States. Try a US ZIP code, like 77449.';return}f.elements.q.value=b+'01';run(b+'01')},function(){$('msg').textContent='Location is off. Type a ZIP code instead.'})};
+bf.onsubmit=function(e){e.preventDefault();var d=bf.elements.d.value,p=bf.elements.p.value;Demo.track('forcemech','test_drive',{item:p+' at '+d.split(',')[0]});bf.innerHTML='<h3 tabindex="-1">Your demo request is in</h3><p style="margin:12px 0 0">On the live site, '+d.split(',')[0]+' would get this request now and confirm a time for the '+p+'.</p>';bf.firstChild.focus();Demo.strip('forcemech','test_drive')};
+var q0=new URLSearchParams(location.search).get('q')||'';f.elements.q.value=q0;run(q0.trim());
+</script></body></html>

@@ -11,6 +11,7 @@
   var FLOWS = {
     forcemech: {
       lead: ['Chair finder finished', [['Save answers', 'Google Sheets', 'now'], ['Email the matched chair', 'Gmail', 'now'], ['Alert a mobility specialist', 'Slack', 'now'], ['Follow-up call task', 'Task board', 'next day'], ['Reminder if no order', 'Gmail', 'day 3']]],
+      test_drive: ['Test drive requested', [['Save the request', 'Google Sheets', 'now'], ['Confirmation email', 'Gmail', 'now'], ['Alert the dealer', 'Gmail', 'now'], ['Remind the dealer', 'Gmail', 'next day'], ['Ask how it went', 'Gmail', 'after the visit']]],
       checkout_start: ['Checkout opened', [['Save contact and cart', 'Google Sheets', 'now'], ['Wait for the order', 'n8n', '1 hour'], ['Cart reminder if unpaid', 'Gmail', '1 hour'], ['Specialist call list', 'Slack', 'next day']]],
       order: ['Order placed', [['Save the order', 'Google Sheets', 'now'], ['Confirmation email', 'Gmail', 'now'], ['Stop cart reminders', 'n8n', 'now'], ['Alert the fulfillment team', 'Slack', 'now'], ['Offer the second battery', 'This site', 'now']]],
       upsell_yes: ['Upsell accepted', [['Add item to the order', 'Google Sheets', 'now'], ['Updated receipt', 'Gmail', 'now'], ['Update the packing list', 'Slack', 'now']]],
@@ -75,7 +76,7 @@
   }, true);
 
   window.Demo = { track: track, go: go, strip: strip, flush: flush, order: order, events: function () { return get(EV, []); },
-    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); },
+    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social', 'demo_cart'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); },
     get: get, set: set, N8N: N8N, FLOWS: FLOWS,
     money: function (n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); } };
 })();

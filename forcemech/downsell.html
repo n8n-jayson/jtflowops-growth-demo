@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One smaller offer</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
-<script src="../shared/demo.js"></script><script src="data.js"></script></head><body>
+<script src="../shared/demo.js"></script><script src="data.js"></script><script src="ui.js"></script></head><body>
 <header id="top" data-simple></header>
 <main id="main">
 <div class="wrap offer"><div class="steps"><span class="done">Order placed</span><span class="now">Add to your order</span><span class="">Finished</span></div><div class="offer-in"><div><h1>Protect the chair when you travel</h1><p class="lead">The travel bag covers the folded chair in a car trunk or at the airport. It is $20 less with your order.</p><p class="price" id="pr" style="font-size:32px"></p>
@@ -10,11 +10,13 @@
 </main>
 <footer id="foot"></footer>
 <script>
-var o=Demo.order('forcemech')||{no:'DEMO-1000',lines:[{id:'g20-pro',name:byId('g20-pro').name,price:2999,img:G20}]};
-function total(){return o.lines.reduce(function(a,l){return a+l.price},0)}
-function sumHTML(t){return '<h2 style="font-size:26px;margin:0 0 8px">'+t+'</h2>'+o.lines.map(function(l){return '<div class="line"><img src="'+l.img+'" alt=""><b>'+l.name+'</b><span>'+m(l.price)+'</span></div>'}).join('')+'<div class="tot big"><span>Total</span><span>'+m(total())+'</span></div><p class="small" style="margin-top:10px">Tax and shipping are left out of this demo.</p>'}
-var ultra=/^g/.test(o.lines[0].id);
+var o=Demo.order('forcemech')||{no:'DEMO-1000',lines:[{id:'g20-pro',color:'blue',qty:1,name:byId('g20-pro').name,note:'Sapphire Azure Blue',price:2999,img:byId('g20-pro').img}]};
+function total(){return o.lines.reduce(function(a,l){return a+l.price*(l.qty||1)},0)}
+function sumHTML(t){return '<h2 style="font-size:26px;margin:0 0 8px">'+t+'</h2>'+o.lines.map(function(l){return '<div class="line"><img src="'+l.img+'" alt=""><b>'+l.name+((l.qty||1)>1?' × '+l.qty:'')+(l.note?'<small style="font-weight:400">'+l.note+'</small>':'')+'</b><span>'+m(l.price*(l.qty||1))+'</span></div>'}).join('')+'<div class="tot big"><span>Total</span><span>'+m(total())+'</span></div><p class="small" style="margin-top:10px">Tax and shipping are left out of this demo.</p>'}
+var ultra=o.lines.some(function(l){return /^g(10|20)/.test(l.id)}),chair=o.lines.some(function(l){return byId(l.id).kind==='chair'&&byId(l.id).id===l.id});
+/* Back end: if backend/server.js is running, it checks every price and returns the order number. If not, the demo carries on alone. */
+function send(next){var done=0,go=function(){if(done++)return;Demo.order('forcemech',o);next()};setTimeout(go,1500);if(location.protocol==='file:')return go();fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({no:o.server?o.no:undefined,items:o.lines.map(function(l){return{id:l.id,color:l.color,qty:l.qty||1}})})}).then(function(r){if(!r.ok||!/json/.test(r.headers.get('content-type')||''))throw 0;return r.json()}).then(function(d){o.no=d.no;o.server=d.total;go()}).catch(go)}
 var a=ADDONS.bag;im.src=a.img;pr.innerHTML=m(a.price)+'<s>'+m(a.was)+'</s>';yes.textContent='Add it for '+m(a.price);
-yes.onclick=function(){o.lines.push(a);Demo.order('forcemech',o);Demo.go('forcemech','downsell_yes',{item:a.name,value:a.price},'thank-you.html')};
+yes.onclick=function(){o.lines.push(a);yes.disabled=true;send(function(){Demo.go('forcemech','downsell_yes',{item:a.name,value:a.price},'thank-you.html')})};
 no.onclick=function(){Demo.go('forcemech','downsell_no',{item:a.name},'thank-you.html')};
 </script></body></html>
