@@ -114,3 +114,4 @@ dialog#cart{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;w
 @media(max-width:1000px){.vw{grid-template-columns:minmax(0,1fr)}.hs{height:clamp(540px,calc(100svh - 170px),860px)}}
 @media(max-width:640px){.cmp td{min-width:186px}.hs{height:clamp(560px,calc(100svh - 168px),700px)}.slide .cut{top:20px;height:40%}.slide .wrap{padding-bottom:92px}}
 .cmp img{mix-blend-mode:multiply}.gal-m.ph img{transform:scale(1.13)}.gal-t img{transform:scale(1.13)}.gal-t button:first-child img{transform:none}
+.find{max-width:640px}.find input{flex:1 1 250px}[tabindex="-1"]:focus-visible{outline:none}
