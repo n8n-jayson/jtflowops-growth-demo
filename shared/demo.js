@@ -87,7 +87,7 @@
   }, true);
 
   window.Demo = { track: track, consentChanged: consentChanged, consent: consent, go: go, strip: strip, flush: flush, order: order, events: function () { return get(EV, []); },
-    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social', 'demo_cart', 'demo_consent'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); },
+    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social', 'demo_cart', 'demo_consent'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); try { ['fm_sale_seen', 'ag_deal_seen', 'demo_q'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {} },
     get: get, set: set, N8N: N8N, FLOWS: FLOWS,
     money: function (n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); } };
 })();

@@ -25,11 +25,10 @@ function book(deal) {
 }
 function wireBook(root) { root.querySelectorAll('[data-book]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); book(a.hasAttribute('data-deal')); }; }); }
 
-/* December deal window: once per visit, after the cookie choice, so two windows never stack */
+/* December deal window: opens by itself 2 seconds after the page loads, once per visit */
 function dealPop(force, wait) {
   var KEY = 'ag_deal_seen';
   try { if (!force && sessionStorage.getItem(KEY)) return; } catch (e) {}
-  if (!force && window.DemoConsent && !DemoConsent.decided()) { document.addEventListener('demo-consent', function () { dealPop(false, 2600); }, { once: true }); return; }
   var d = document.getElementById('deal');
   if (!d) {
     d = document.createElement('dialog'); d.id = 'deal'; d.className = 'dp'; d.setAttribute('aria-labelledby', 'dp-h');
@@ -38,7 +37,8 @@ function dealPop(force, wait) {
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-x]')) d.close(); });
   }
   try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  setTimeout(function () { if (!d.open) { d.showModal(); d.querySelector('.btn').focus(); } }, force ? 0 : (wait || 4000));
+  var open = function () { if (document.hidden) return document.addEventListener('visibilitychange', open, { once: true }); if (!d.open) { d.showModal(); d.querySelector('.btn').focus(); } };
+  setTimeout(open, force ? 0 : 2000);
 }
 
 /* Call bar on phones: shown once the cookie choice is made, hidden while the demo strip is open */

@@ -106,3 +106,19 @@ html,body{overflow-x:clip}
 @media(max-width:1240px){.nav .deal-b{display:none}}
 @media(max-width:640px){.tab-row{padding:12px 0 14px;align-items:center}.tab-row [role=tab]{padding:0;height:24px}.tab-row [role=tab] b,.tab-row [role=tab] span{display:none}.tab-row [role=tab]>i{top:10px}.hp{width:40px;height:40px}.rhero .wrap{padding-bottom:78px}.rhero .row .btn-w{display:none}}
 .dp-img{overflow:hidden}.dp-img img{transform:scale(1.08)}.nav .wrap{gap:22px}
+
+/* Walnut palette (Dec 20): walnut #3E2A1C, linen #F6EFE4, copper #D4872F.
+   Copper buttons always carry dark ink text (6.1:1); white on copper fails, so it is never used. */
+:root{--ink:#22170F;--soft:#6A5747;--line:#E4D8C8;--ground:#F6EFE4;--dark:#3E2A1C;--lime:#D4872F;--lime2:#BE7524;--amber:#D4872F;--cc:#D4872F;--copper-t:#9A5A14}
+body{background:#FFFCF7}.nav{background:#FFFCF7;border-color:var(--line)}
+.demo-bar{background:var(--dark);color:#F6EFE4}.demo-bar a{color:#F2C58E}
+.dark .lead,.dark p,.rules dd,.proof span,footer,footer p{color:#D9CBBB}.dark{background:var(--dark)}
+.proof{background:#2F1F14}.proof .wrap>div{border-color:#ffffff1f}
+.rhero{background:#2F1F14}.rhero .slide:after{background:linear-gradient(90deg,rgba(38,24,14,.9) 0,rgba(38,24,14,.62) 45%,rgba(38,24,14,.05) 78%)}.rhero .tabs{background:linear-gradient(0deg,#26180ee6,#26180e00)}
+.kick,.chips b{color:var(--copper-t)}.tag{background:#F6E2C7;color:#6B3E0C}.pills label:has(:checked),.days label:has(:checked){background:#F6E2C7}.qz-r{background:#FBF1E3}
+.rv-track figure{background:#fff;box-shadow:0 12px 30px #3e2a1c14}.chips li,.themes li,.panel,.svc a{background:#fff}
+.deal-b{background:var(--dark)}.deal-b:hover{background:#2a1c12}.dp-t{background:var(--dark)}.dp-t p,.dp .text-btn{color:#E3D6C6}
+.steps3 .n{color:var(--ink)}.btn-w:hover{background:#ffffff26}
+footer{background:#2F1F14}
+@media(max-width:640px){.rhero .slide:after{background:linear-gradient(0deg,rgba(38,24,14,.94) 38%,rgba(38,24,14,.2))}}
+.proof b span{font-size:inherit!important;color:inherit!important}

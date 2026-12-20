@@ -128,11 +128,10 @@ function findDealers(q) {
 function mapSVG(cls) { return '<svg class="' + cls + '" viewBox="60 5 900 600" role="img" aria-label="Map of the United States with dealer locations">' + STATES.map(function (s) { return '<path d="' + s[1] + '"/>'; }).join('') + '<g class="pins">' + DEALERS.map(function (d, i) { return '<circle class="pin" data-d="' + i + '" cx="' + d.x + '" cy="' + d.y + '" r="7" style="animation-delay:' + (i * .17 % 2.4) + 's"/>'; }).join('') + '</g><g class="me"></g></svg>'; }
 
 /* ---------- Christmas sale popup ----------
-   Shown once per visit, after the cookie choice, so two windows never stack. The header button reopens it. */
+   Opens by itself 2 seconds after the page loads, once per visit. The header button reopens it. */
 function salePop(force) {
   var KEY = 'fm_sale_seen';
   try { if (!force && sessionStorage.getItem(KEY)) return; } catch (e) {}
-  if (!force && window.DemoConsent && !DemoConsent.decided()) { document.addEventListener('demo-consent', function () { setTimeout(function () { salePop(false); }, 900); }, { once: true }); return; }
   var d = document.getElementById('sale-pop');
   if (!d) {
     d = document.createElement('dialog'); d.id = 'sale-pop'; d.className = 'sp'; d.setAttribute('aria-labelledby', 'sp-h');
@@ -145,5 +144,6 @@ function salePop(force) {
     d.addEventListener('click', function (e) { var b = e.target.closest('[data-sp]'); if (e.target === d || (b && b.dataset.sp === 'x')) d.close(); if (b && b.dataset.sp === 'go') Demo.track('forcemech', 'product', { item: 'Sale popup: G20 PRO' }); });
   }
   try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  setTimeout(function () { if (!d.open) { d.showModal(); d.querySelector('.btn').focus(); } }, force ? 0 : 1200);
+  var open = function () { if (document.hidden) return document.addEventListener('visibilitychange', open, { once: true }); if (!d.open) { d.showModal(); d.querySelector('.btn').focus(); } };
+  setTimeout(open, force ? 0 : 2000);
 }
