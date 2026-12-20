@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo checkout</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
-<script src="../shared/demo.js"></script><script src="data.js"></script><script src="ui.js"></script></head><body>
+<script src="../shared/demo.js"></script><script src="../shared/consent.js"></script><script src="data.js"></script><script src="ui.js"></script></head><body>
 <header id="top" data-simple></header>
 <main id="main">
 <div class="wrap check"><form id="f"><h1>Checkout</h1><button type="button" class="btn sm" id="fill">Fill in sample details</button>
 <h2>Contact</h2><div class="fields"><label>Full name<input type="text" name="n" required autocomplete="off"></label><label>Phone<input type="tel" name="p" autocomplete="off"></label><label class="w">Email<input type="email" name="e" required autocomplete="off"></label></div>
 <h2>Delivery address</h2><div class="fields"><label class="w">Street<input type="text" name="s" required autocomplete="off"></label><label>City<input type="text" name="c" required autocomplete="off"></label><label>State<input type="text" name="st" required autocomplete="off"></label></div>
 <h2>Payment</h2><div class="pay"><b>Demo payment, no card needed</b>The real store would show card, Affirm, Shop Pay and HSA/FSA options here.</div>
-<button class="btn btn-y full">Place demo order</button></form><aside class="sum" id="sum"></aside></div>
+<button class="btn btn-y full">Place demo order</button><p class="small" style="margin-top:12px">Demo only: nothing is sent or charged. By placing the order you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p></form><aside class="sum" id="sum"></aside></div>
 </main>
 <footer id="foot"></footer>
 <script>

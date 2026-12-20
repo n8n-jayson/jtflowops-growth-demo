@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo booking</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
-<script src="../shared/demo.js"></script><script src="site.js"></script></head><body>
+<script src="../shared/demo.js"></script><script src="../shared/consent.js"></script><script src="site.js"></script></head><body>
 <header id="top" data-simple></header>
 <main id="main">
 <div class="wrap check"><form id="f"><h1>Book your roof tune-up</h1><button type="button" class="btn sm" id="fill">Fill in sample details</button>
 <h2>Pick a day</h2><div class="days" id="days"></div>
-<h2>Where is the house?</h2><div class="fields"><label>Your name<input name="n" required autocomplete="off"></label><label>Phone<input name="p" required autocomplete="off"></label><label class="w">Email<input type="email" name="e" required autocomplete="off"></label><label>Street<input name="s" required autocomplete="off"></label><label>Area<select name="a"><option>Houston</option><option>Katy</option><option>Cypress</option><option>Sugar Land</option><option>Pearland</option><option>The Woodlands</option></select></label></div>
-<h2>Payment</h2><div class="pay"><b>Demo payment, no card needed</b>The real site would take a card here.</div><button class="btn btn-l full">Book demo visit</button></form><aside class="sum" id="sum"></aside></div>
+<h2>Where is the house?</h2><div class="fields"><label>Your name<input name="n" required autocomplete="off"></label><label>Phone<input name="p" required autocomplete="off"></label><label class="w">Email<input type="email" name="e" required autocomplete="off"></label><label>Street<input name="s" required autocomplete="off"></label><label>ZIP code<input name="a" required autocomplete="off" inputmode="numeric" pattern="[0-9]{5}"></label></div>
+<h2>Payment</h2><div class="pay"><b>Demo payment, no card needed</b>The real site would take a card here.</div><button class="btn btn-l full">Book demo visit</button><p class="small" style="margin-top:12px">Demo only: nothing is sent or charged. By booking you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p></form><aside class="sum" id="sum"></aside></div>
 </main>
 <footer id="foot"></footer>
 <script>
 var o=Demo.order('roofing')||{no:'DEMO-1000',lines:[ITEMS.tune]};
-sum.innerHTML=sumHTML(o,'Your visit')+'<ul class="ticks"><li>Up to ten shingles included</li><li>Photo report the same day</li><li>No charge if the roof is past repair</li></ul>';
+sum.innerHTML=sumHTML(o,'Your visit')+'<ul class="ticks"><li>Up to ten shingles included</li><li>Photo report the same day</li><li>Sample prices, set by Aguirres on the live site</li></ul>';
 var h='',d=new Date(),n=0;while(n<6){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;var t=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});h+='<label><input type="radio" name="d" value="'+t+'"'+(n===0?' checked':'')+'>'+t+'</label>';n++}days.innerHTML=h;
-fill.onclick=function(){var v={n:'Sample Homeowner',p:'555 0100',e:'homeowner@example.com',s:'Sample Street'};for(var k in v)f.elements[k].value=v[k]};
+fill.onclick=function(){var v={n:'Sample Homeowner',p:'555 0100',e:'homeowner@example.com',s:'Sample Street',a:'77093'};for(var k in v)f.elements[k].value=v[k]};
 f.onsubmit=function(e){e.preventDefault();o.day=f.elements.d.value;Demo.order('roofing',o);Demo.go('roofing','order',{item:'Roof tune-up',value:249},'upsell.html')};
 </script></body></html>

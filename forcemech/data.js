@@ -23,6 +23,17 @@ var ADDONS = {
   bag: { id: 'bag', name: 'Powerchair travel bag', price: 159, was: 179, img: R2 + 'media/fm-website-powerchair-travel-front-20261102.webp' },
   cane: { id: 'cane', name: 'GlowGuard Premium folding cane', price: 49, was: 69, img: SI + 'glowguard-premium-matte-walking-cane.png' }
 };
+/* Accessories as listed on forcemech.com, December 20, 2026 (menu and product pages) */
+var ACCESSORIES = [
+  { name: 'ForceMax® Battery', price: 729, img: SI + 'forcemax-replacement-battery.webp', url: FM + '/products/extra-forcemax-battery' },
+  { name: 'Travel Bag', price: 179, img: R2 + 'media/fm-website-powerchair-travel-front-20261102.webp', url: FM + '/products/powerchair-travel-bag' },
+  { name: 'Bluetooth Controller', price: 179, img: SI + 'powerchair-bluetooth-remote-control.webp', url: FM + '/products/wireless-bluetooth-remote-controller' },
+  { name: 'Battery Storage', price: 49, img: FM + '/images/accessories/design-2x/battery-gallery-front.webp', url: FM + '/products/battery-storage-bag' },
+  { name: 'Cup Holder', price: 38.99, img: FM + '/images/accessories/design-2x/cup-holder-front.webp', url: FM + '/products/cup-holder' },
+  { name: 'Side Bag', price: 128.99, img: FM + '/images/accessories/design-2x/side-bag-1.webp', url: FM + '/products/wheelchair-side-bag', badge: 'Preorder' }
+];
+/* New scenes for models that only have a studio photo. The chair photo is Forcemech's own, unchanged; only the room behind it is new (Unsplash). */
+var SCENES = { 'traveler': 'photo-1687552626877-f4596995931c', 'liberty': 'photo-1632829882891-5047ccc421bc' };
 var SPECS = [['weight', 'Weight without battery', ' lb', 'low'], ['cap', 'Supports up to', ' lb', 'high'], ['range', 'Range per charge', ' miles', 'high'], ['speed', 'Top speed', ' mph', ''], ['folded', 'Folded size', '', ''], ['battery', 'Battery', '', ''], ['seat', 'Seat width', '', '']];
 function byId(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0] || PRODUCTS[0]; }
 if (typeof module !== 'undefined') module.exports = { PRODUCTS: PRODUCTS, ADDONS: ADDONS };

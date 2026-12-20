@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One smaller offer</title><meta name="robots" content="noindex,nofollow">
+<title>Add a roof vent check</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../shared/fonts.css"><link rel="stylesheet" href="style.css">
-<script src="../shared/demo.js"></script><script src="site.js"></script></head><body>
+<script src="../shared/demo.js"></script><script src="../shared/consent.js"></script><script src="site.js"></script></head><body>
 <header id="top" data-simple></header>
 <main id="main">
-<div class="wrap offer"><div class="prog"><span class="done">Visit booked</span><span class="now">Add to your visit</span><span class="">Finished</span></div><div class="two"><div><h1>Clean the gutters while we are up there</h1><p class="lead">Full gutters push water back under the shingles. The crew is already on the ladder, so it costs less on the same visit.</p><p class="price">$99, one time</p><div><button class="btn btn-l full" id="yes">Add gutter cleaning</button><button class="text-btn" id="no">No thanks, finish my booking</button></div><p class="small">Added to the booking you just made.</p></div><img src="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=1100&q=75" alt="A roofer working along the edge of a roof"></div></div>
+<div class="wrap offer"><div class="prog"><span class="done">Visit booked</span><span class="now">Add to your visit</span><span class="">Finished</span></div><div class="two"><div><h1>Check the roof vents on the same visit</h1><p class="lead">Blocked or broken vents trap hot, damp air in the attic. That leads to condensation, mold and shingles that wear out early. The crew is already on the roof, so it costs less now.</p><p class="price">$79, one time</p><div><button class="btn btn-l full" id="yes">Add the vent check</button><button class="text-btn" id="no">No thanks, finish my booking</button></div><p class="small">Added to the booking you just made.</p></div><img src="https://images.unsplash.com/photo-1635424824800-692767998d07?auto=format&fit=crop&w=1100&q=75" alt="A roofer working along the edge of a roof"></div></div>
 </main>
 <footer id="foot"></footer>
 <script>
 var o=Demo.order('roofing')||{no:'DEMO-1000',lines:[ITEMS.tune]};
-yes.onclick=function(){o.lines.push(ITEMS.gutter);Demo.order('roofing',o);Demo.go('roofing','downsell_yes',{item:'Gutter cleaning',value:99},'thank-you.html')};
-no.onclick=function(){Demo.go('roofing','downsell_no',{item:'Gutter cleaning'},'thank-you.html')};
+yes.onclick=function(){o.lines.push(ITEMS.vent);Demo.order('roofing',o);Demo.go('roofing','downsell_yes',{item:'Roof vent check',value:79},'thank-you.html')};
+no.onclick=function(){Demo.go('roofing','downsell_no',{item:'Roof vent check'},'thank-you.html')};
 </script></body></html>

@@ -20,26 +20,37 @@
       downsell_no: ['Downsell declined', [['Finish the order as is', 'Google Sheets', 'now'], ['Setup guide email', 'Gmail', 'now'], ['Check-in call task', 'Task board', 'day 7'], ['Review request', 'Gmail', 'day 21']]]
     },
     roofing: {
-      lead: ['Free inspection requested', [['Save the lead', 'Google Sheets', 'now'], ['Confirmation email', 'Gmail', 'now'], ['Alert the estimator', 'Slack', 'now'], ['Call task', 'Task board', '15 minutes'], ['Follow-up if not booked', 'Gmail', 'day 2']]],
+      lead: ['Free inspection requested', [['Save the lead', 'Google Sheets', 'now'], ['Confirmation email', 'Gmail', 'now'], ['Text Alex the ZIP and issue', 'SMS', 'now'], ['Call-back task', 'Task board', '15 minutes'], ['Follow-up if not booked', 'Gmail', 'day 2']]],
       checkout_start: ['Booking opened', [['Save contact', 'Google Sheets', 'now'], ['Wait for the booking', 'n8n', '1 hour'], ['Reminder if not booked', 'Gmail', '1 hour'], ['Office call list', 'Slack', 'next day']]],
       order: ['Tune-up booked', [['Save the booking', 'Google Sheets', 'now'], ['Add the visit', 'Google Calendar', 'now'], ['Confirmation email', 'Gmail', 'now'], ['Alert the crew', 'Slack', 'now'], ['Offer the care plan', 'This site', 'now']]],
       upsell_yes: ['Care plan added', [['Add plan to the customer', 'Google Sheets', 'now'], ['Plan welcome email', 'Gmail', 'now'], ['Schedule the second visit', 'Google Calendar', '6 months']]],
-      upsell_no: ['Care plan declined', [['Tag: declined plan', 'Google Sheets', 'now'], ['Offer gutter cleaning', 'This site', 'now'], ['Offer the plan again', 'Gmail', 'after visit']]],
-      downsell_yes: ['Gutter cleaning added', [['Add it to the visit', 'Google Calendar', 'now'], ['Updated receipt', 'Gmail', 'now'], ['Tell the crew', 'Slack', 'now']]],
+      upsell_no: ['Care plan declined', [['Tag: declined plan', 'Google Sheets', 'now'], ['Offer the vent check', 'This site', 'now'], ['Offer the plan again', 'Gmail', 'after visit']]],
+      downsell_yes: ['Vent check added', [['Add it to the visit', 'Google Calendar', 'now'], ['Updated receipt', 'Gmail', 'now'], ['Tell the crew', 'Slack', 'now']]],
       downsell_no: ['Booking finished', [['Finish the booking as is', 'Google Sheets', 'now'], ['Reminder the day before', 'Gmail', 'day before'], ['Photo report', 'Gmail', 'after visit'], ['Review request', 'Gmail', '2 days after']]]
     }
   };
 
+  /* Demo analytics waits for the visitor's choice in the cookie banner (shared/consent.js).
+     No choice yet: the click waits in this tab. Rejected: nothing is counted or sent. */
+  function consent() { var c = get('demo_consent', null); return c ? !!c.a : null; }
   function track(brand, type, data) {
     var e = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), brand: brand, type: type }, data || {});
-    var list = get(EV, []); list.push(e); if (list.length > 400) list = list.slice(-400); set(EV, list);
-    var url = get(N8N, '');
-    if (url && FLOWS[brand] && FLOWS[brand][type]) {
-      /* Only demo fields go out: never the name, email or address typed in a form. */
-      try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ brand: brand, type: type, item: e.item || '', value: String(e.value || 0), eventId: e.id }) }).catch(function () {}); } catch (x) {}
-    }
+    var c = consent();
+    if (c === null) { var q = sget('demo_q') || []; q.push(e); sset('demo_q', q.slice(-30)); return e; }
+    if (c) record(e);
     return e;
   }
+  function record(e) {
+    var list = get(EV, []); list.push(e); if (list.length > 400) list = list.slice(-400); set(EV, list);
+    var url = get(N8N, '');
+    if (url && FLOWS[e.brand] && FLOWS[e.brand][e.type]) {
+      /* Only demo fields go out: never the name, email or address typed in a form. */
+      try { fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ brand: e.brand, type: e.type, item: e.item || '', value: String(e.value || 0), eventId: e.id }) }).catch(function () {}); } catch (x) {}
+    }
+  }
+  function sget(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (x) { return mem[k]; } }
+  function sset(k, v) { mem[k] = v; try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (x) {} }
+  function consentChanged(a) { var q = sget('demo_q') || []; sset('demo_q', []); if (a) q.forEach(record); }
   /* Track, then show the strip on the next page */
   function go(brand, type, data, href) { track(brand, type, data); try { sessionStorage.setItem(PEND, JSON.stringify([brand, type])); } catch (e) { mem[PEND] = [brand, type]; } location.href = href; }
 
@@ -75,8 +86,8 @@
     i.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#e6e9ea"/></svg>');
   }, true);
 
-  window.Demo = { track: track, go: go, strip: strip, flush: flush, order: order, events: function () { return get(EV, []); },
-    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social', 'demo_cart'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); },
+  window.Demo = { track: track, consentChanged: consentChanged, consent: consent, go: go, strip: strip, flush: flush, order: order, events: function () { return get(EV, []); },
+    reset: function () { [EV, 'demo_order_forcemech', 'demo_order_roofing', 'demo_social', 'demo_cart', 'demo_consent'].forEach(function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }); },
     get: get, set: set, N8N: N8N, FLOWS: FLOWS,
     money: function (n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); } };
 })();
