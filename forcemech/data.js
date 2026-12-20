@@ -33,7 +33,15 @@ var ACCESSORIES = [
   { name: 'Side Bag', price: 128.99, img: FM + '/images/accessories/design-2x/side-bag-1.webp', url: FM + '/products/wheelchair-side-bag', badge: 'Preorder', note: 'Ships late January' }
 ];
 /* Models with only a studio photo get a studio set: a light backdrop, a floor line and a soft shadow under the wheels. The photo itself is Forcemech's, unchanged. */
-var STUDIO = ['carbon-f1', 'liberty', 'traveler'];
+// Best-seller scenes. The product photo is Forcemech's own transparent cutout, untouched.
+// bf: where the lowest wheel ends (share of image height). w: wheel contact points [x, y, width, strength] in the 1000px image.
+var SCENES = {
+  'carbon-f1': { bg: 'photo-1783768813779-034fdfe2487d', bs: 'auto 150%', bp: '50% 92%', bf: .908, w: [[160, 890, 72], [484, 908, 79], [791, 881, 76], [358, 855, 15, .5]] },
+  'ark': { bg: 'photo-1770736158887-9a0f3702416e', bs: 'auto 165%', bp: '40% 100%', bf: .993, w: [[176, 968, 114], [447, 993, 93], [566, 942, 36, .6], [800, 961, 95]] },
+  'liberty': { bg: 'photo-1620671441767-b51698301f7e', bs: 'auto 175%', bp: '50% 100%', bf: .884, w: [[174, 768, 40], [418, 767, 96, .45], [603, 884, 28], [736, 807, 45], [822, 810, 34]] },
+  'traveler': { bg: 'photo-1667747812164-ff6ac58037cc', bs: 'auto 170%', bp: '80% 100%', bf: .994, w: [[129, 944, 68], [402, 934, 84], [572, 994, 83], [891, 974, 83], [273, 897, 19, .5], [709, 939, 30, .5]] }
+};
+var STUDIO = [];
 var SPECS = [['weight', 'Weight without battery', ' lb', 'low'], ['cap', 'Supports up to', ' lb', 'high'], ['range', 'Range per charge', ' miles', 'high'], ['speed', 'Top speed', ' mph', ''], ['folded', 'Folded size', '', ''], ['battery', 'Battery', '', ''], ['seat', 'Seat width', '', '']];
 function byId(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0] || PRODUCTS[0]; }
 if (typeof module !== 'undefined') module.exports = { PRODUCTS: PRODUCTS, ADDONS: ADDONS };

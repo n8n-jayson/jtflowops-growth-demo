@@ -182,3 +182,14 @@ html,body{overflow-x:clip}
 @media(max-width:640px){.day-list button{grid-template-columns:72px 1fr}.pr{left:86px}.day-list b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.day-stage img{transition:opacity .2s;transform:none}}
 .day-stage img{transform:scale(1.22)}.day-stage img.on{transform:scale(1.13)}
+
+/* Best-seller scenes: real photo far behind, Forcemech cutout grounded with a footprint and wheel shadows */
+.pc.gnd{background:#2a2622;isolation:isolate}
+.pc .gnd-bg{position:absolute;inset:-12px;background-repeat:no-repeat;filter:blur(2px) saturate(.92);transform:scale(1.03);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc .gnd-top{position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(#0003,#0000);pointer-events:none}
+.pc .gnd-p{position:absolute;left:13%;width:74%;aspect-ratio:1;bottom:150px;transform:translateY(calc((1 - var(--bf)) * 100%));z-index:1}
+.pc .gnd-p svg,.pc .gnd-p img{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pc .gnd-p img{object-fit:contain}
+.pc.gnd:hover .gnd-bg{transform:scale(1.08)}
+.pc.gnd>div{z-index:2}
+@media(max-width:640px){.pc .gnd-p{left:9%;width:82%;bottom:142px}}
