@@ -23,7 +23,7 @@ var Cart = {
 };
 /* ---------- Header and footer ---------- */
 function menuCards(k) {
-  if (k === 'acc') return ACCESSORIES.map(function (a) { return '<a class="mc ac" href="' + a.url + '">' + (a.badge ? '<i class="badge">' + a.badge + '</i>' : '') + img(a.img, '', '', 1) + '<span><b>' + a.name + '</b><em>' + m(a.price) + '</em></span></a>'; }).join('');
+  if (k === 'acc') return ACCESSORIES.map(function (a) { return '<a class="mc ac" href="' + a.url + '">' + (a.badge ? '<i class="badge">' + a.badge + '</i>' : '') + img(a.img, '', '', 1) + '<span><b>' + a.name + '</b><em>' + m(a.price) + '</em>' + (a.note ? '<small>' + a.note + '</small>' : '') + '</span></a>'; }).join('');
   if (k === 'cane') return '<a class="mc ac" href="' + FM + '/collections/walking-canes">' + img(ADDONS.cane.img, '', '', 1) + '<span><b>' + ADDONS.cane.name + '</b><em>' + m(ADDONS.cane.was) + '</em></span></a>';
  return PRODUCTS.filter(function (p) { return p.kind === k; }).map(function (p) { return '<a class="mc' + (p.out ? ' out' : '') + '" href="product.html?id=' + p.id + '">' + img(p.img, '', '', 1) + '<span><small>' + p.tag + '</small><b>' + p.name + '</b><em>' + (p.out ? 'Out of stock' : m(p.price)) + '</em>' + dots(p) + '</span></a>'; }).join(''); }
 document.addEventListener('DOMContentLoaded', function () {

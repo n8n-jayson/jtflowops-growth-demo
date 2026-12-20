@@ -30,7 +30,7 @@ var ACCESSORIES = [
   { name: 'Bluetooth Controller', price: 179, img: SI + 'powerchair-bluetooth-remote-control.webp', url: FM + '/products/wireless-bluetooth-remote-controller' },
   { name: 'Battery Storage', price: 49, img: FM + '/images/accessories/design-2x/battery-gallery-front.webp', url: FM + '/products/battery-storage-bag' },
   { name: 'Cup Holder', price: 38.99, img: FM + '/images/accessories/design-2x/cup-holder-front.webp', url: FM + '/products/cup-holder' },
-  { name: 'Side Bag', price: 128.99, img: FM + '/images/accessories/design-2x/side-bag-1.webp', url: FM + '/products/wheelchair-side-bag', badge: 'Preorder' }
+  { name: 'Side Bag', price: 128.99, img: FM + '/images/accessories/design-2x/side-bag-1.webp', url: FM + '/products/wheelchair-side-bag', badge: 'Preorder', note: 'Ships late January' }
 ];
 /* New scenes for models that only have a studio photo. The chair photo is Forcemech's own, unchanged; only the room behind it is new (Unsplash). */
 var SCENES = { 'traveler': 'photo-1687552626877-f4596995931c', 'liberty': 'photo-1632829882891-5047ccc421bc' };
