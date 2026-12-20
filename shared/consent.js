@@ -3,7 +3,7 @@
    only runs after "Accept all" or after the visitor turns it on in "Manage preferences".
    Load after demo.js. Each site sets --cc (button colour) in its own CSS. */
 (function () {
-  var KEY = 'demo_consent';
+  var KEY = 'demo_consent', s2;
   var CSS = '.cc{position:fixed;left:16px;bottom:calc(var(--cc-b,0px) + 16px);z-index:90;width:min(460px,calc(100% - 32px));background:#fff;color:#14181b;border:1px solid #cfd5d8;border-radius:12px;box-shadow:0 18px 50px #0003;padding:22px 22px 18px;font:400 16px/1.5 system-ui,sans-serif;animation:ccin .35s ease-out}' +
     '.cc h2{font-size:20px!important;line-height:1.25!important;letter-spacing:0!important;margin:0 0 6px;font-weight:700}.cc p{margin:0 0 14px;color:#4a5358}.cc a{color:inherit;text-underline-offset:3px}' +
     '.cc-b{display:flex;flex-wrap:wrap;gap:8px}.cc-b button,.ccd button.cc-s{flex:1 1 auto;min-height:46px;padding:0 16px;border-radius:8px;border:2px solid #14181b;background:#fff;color:#14181b;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer}' +
@@ -51,6 +51,21 @@
     lift(); setTimeout(lift, 400); new MutationObserver(lift).observe(document.body, { childList: true });
   }
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  /* Privacy and terms open in a window over the page. If the page can't be fetched (opened from a file), the link works as normal. */
+  s2 = document.createElement('style'); s2.textContent = '.lgd{border:0;border-radius:16px;padding:0;width:min(820px,calc(100% - 24px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px #0006;color:#14181b}.lgd::backdrop{background:#0009}.lgd .lgd-h{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 14px 28px;border-bottom:1px solid #e1e5e7;z-index:1}.lgd .lgd-h a{font:600 15px system-ui,sans-serif;color:inherit}.lgd .lgd-x{width:44px;height:44px;border:0;background:#f0f2f3;border-radius:50%;font-size:24px;cursor:pointer}.lgd .lp{padding:8px 28px 34px!important}.lgd .lp .wrap{width:auto!important;max-width:none!important;padding:0!important}.lgd .lp h1{font-size:34px!important;margin-top:16px}';
+  document.head.appendChild(s2);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.lgd-h') || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    var href = a.getAttribute('href'); if (!/^(privacy|terms)\.html$/.test(href) || !/^https?:$/.test(location.protocol) || document.querySelector('main.lp')) return;
+    e.preventDefault();
+    fetch(href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, 'text/html'), body = doc.querySelector('main.lp'); if (!body) throw 0;
+      var last = body.querySelector('.wrap > p:last-child'); if (last && /Back to the home page/.test(last.textContent)) last.remove();
+      var d = document.getElementById('lgd'); if (!d) { d = document.createElement('dialog'); d.id = 'lgd'; d.className = 'lgd'; document.body.appendChild(d); d.addEventListener('click', function (ev) { if (ev.target === d || ev.target.closest('.lgd-x')) d.close(); }); }
+      d.setAttribute('aria-label', doc.title); d.innerHTML = '<div class="lgd-h"><a href="' + href + '">Open as a full page</a><button type="button" class="lgd-x" aria-label="Close">×</button></div>';
+      d.appendChild(document.importNode(body, true)); if (d.open) d.close(); d.showModal(); d.querySelector('.lgd-x').focus(); d.scrollTop = 0;
+    }).catch(function () { location.href = href; });
+  });
   window.DemoConsent = { get: get, open: dialog, decided: function () { return !!get(); } };
   document.addEventListener('DOMContentLoaded', function () {
     if (!get()) banner();

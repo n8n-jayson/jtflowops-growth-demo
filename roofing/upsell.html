@@ -11,5 +11,5 @@
 <script>
 var o=Demo.order('roofing')||{no:'DEMO-1000',lines:[ITEMS.tune]};
 yes.onclick=function(){o.lines.push(ITEMS.plan);Demo.order('roofing',o);Demo.go('roofing','upsell_yes',{item:'Roof care plan',value:29},'thank-you.html')};
-no.onclick=function(){Demo.go('roofing','upsell_no',{item:'Roof care plan'},'downsell.html')};
+no.onclick=function(){Demo.go('roofing','upsell_no',{item:'Roof care plan'},o.deal?'thank-you.html':'downsell.html')};
 </script></body></html>

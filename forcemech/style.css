@@ -157,3 +157,28 @@ dialog#cart{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;w
 html,body{overflow-x:clip}
 .tw{overflow-x:auto;max-width:100%}.tw table{min-width:520px}
 .pc .scn-p{top:26px;bottom:150px;left:6%;width:88%;height:calc(100% - 176px);object-fit:contain;object-position:50% 100%}
+
+/* Studio cards (replace the room scenes) */
+.pc.stu{background:linear-gradient(180deg,#f7f8f9 0%,#eef1f3 56%,#dde2e6 56.2%,#e8ecef 100%)}.stu-f{position:absolute;inset:0;background:radial-gradient(60% 18% at 50% 68%,#fff9 0,#fff0 70%);pointer-events:none}
+.pc .stu-p{position:absolute;left:8%;width:84%;top:34px;height:calc(100% - 200px);object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.7,.2,1);z-index:1}
+.stu-s{position:absolute;left:18%;right:18%;top:calc(100% - 178px);height:22px;border-radius:50%;background:radial-gradient(closest-side,#0003,#0000);filter:blur(4px)}
+.pc.stu:hover .stu-p{transform:translateY(-6px)}.pc.stu>div{z-index:2}
+/* A day with the chair */
+.day{padding:96px 0}.day-g{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.day-stage{position:relative;aspect-ratio:1.32;border-radius:20px;overflow:hidden;background:#1b1f22;max-height:560px}
+.day-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity .8s ease,transform 6s ease-out}.day-stage img.on{opacity:1;transform:scale(1.04)}
+.day-time{position:absolute;left:18px;top:18px;z-index:2;background:#101214cc;color:#fff;font:700 16px/1 Barlow;padding:10px 14px;border-radius:99px;backdrop-filter:blur(6px)}
+.kick{color:var(--y);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-bottom:10px}
+.day-r h2{font-size:clamp(30px,3vw,44px);margin-bottom:22px}
+.day-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}.day-list button{width:100%;text-align:left;background:none;border:0;color:#fff;cursor:pointer;padding:14px 0 16px;display:grid;grid-template-columns:86px 1fr;column-gap:14px;position:relative;font:inherit}
+.day-list .t{grid-row:span 2;color:#9aa3a8;font:600 15px/1.6 Barlow}.day-list b{font:700 21px/1.3 Barlow;color:#c9cfd2;transition:color .25s}
+.day-list .d{grid-column:2;color:#c3cacd;font-size:16px;line-height:1.5;display:grid;grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .35s,margin .35s;opacity:.0}
+.day-list [aria-current=true] .d{grid-template-rows:1fr;opacity:1;margin-top:4px}.day-list [aria-current=true] b{color:#fff}.day-list [aria-current=true] .t{color:var(--y)}
+.day-list .d{display:block;max-height:0;transition:max-height .4s,opacity .3s,margin .3s}.day-list [aria-current=true] .d{max-height:90px}
+.pr{position:absolute;left:100px;right:0;bottom:0;height:2px;background:#ffffff26;display:block}.pr i{display:block;height:100%;width:0;background:var(--y)}
+.day-list button:hover b{color:#fff}
+.day-c{display:flex;align-items:center;gap:14px;margin-top:18px;color:#9aa3a8;font-size:15px}.day-c .pp{width:46px;height:46px;border-radius:50%;border:2px solid #ffffff55;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}.day-c .pp:hover{border-color:#fff}.day-c .pp svg{width:18px}
+@media(max-width:1000px){.day{padding:64px 0}.day-g{grid-template-columns:1fr;gap:28px}.day-stage{aspect-ratio:1.4}}
+@media(max-width:640px){.day-list button{grid-template-columns:72px 1fr}.pr{left:86px}.day-list b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.day-stage img{transition:opacity .2s;transform:none}}
+.day-stage img{transform:scale(1.22)}.day-stage img.on{transform:scale(1.13)}

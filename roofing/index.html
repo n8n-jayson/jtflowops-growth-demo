@@ -9,58 +9,94 @@
 <header id="top"></header>
 <main id="main">
 
-<section class="hero">
-  <img src="https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&fit=crop&w=1900&q=75" alt="A roofer in a safety harness repairing a shingle roof" fetchpriority="high">
-  <div class="wrap"><div class="copy" data-enter>
-    <p class="stars"><span aria-hidden="true">★★★★★</span> <b>5.0 on Google</b> from 51 reviews</p>
-    <h1>Roof repair and new roofs in North Houston</h1>
-    <p class="lead">Aguirres Roofing is run by Alex, the owner, who explains every repair and price before the work starts. Call him, or book a roof tune-up online.</p>
-    <div class="row"><a class="btn btn-l" href="checkout.html" data-book>Book a $249 tune-up</a><a class="btn btn-w" href="tel:+14096658054">Call (409) 665-8054</a></div>
-  </div></div>
+<section class="rhero" id="hero" aria-roledescription="carousel" aria-label="Aguirres Roofing highlights">
+  <div class="slide on" aria-roledescription="slide" aria-label="1 of 3">
+    <img class="flip" src="https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&fit=crop&w=1900&q=75" alt="A roofer in a safety harness repairing a shingle roof" fetchpriority="high">
+    <div class="wrap"><div class="copy">
+      <p class="stars"><span aria-hidden="true">★★★★★</span> <b>5.0 on Google</b> from 51 reviews</p>
+      <h1>Roof repair and new roofs in North Houston</h1>
+      <p class="lead">Aguirres Roofing is run by Alex, the owner, who explains every repair and price before the work starts.</p>
+      <div class="row"><a class="btn btn-l" href="checkout.html" data-book>Book a $249 tune-up</a><a class="btn btn-w" href="tel:+14096658054">Call (409) 665-8054</a></div>
+    </div></div>
+  </div>
+  <div class="slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1643225523483-e2c434191bba?auto=format&fit=crop&w=1900&q=75" alt="A roofer carrying shingles across a roof" loading="lazy">
+    <div class="wrap"><div class="copy">
+      <p class="stars"><span class="pill">Storm season</span></p>
+      <p class="h1">Hail or wind damage? Know your rights first</p>
+      <p class="lead">In Texas you pay your own deductible, and no roofer can handle your claim for you. Read the rules before you sign anything.</p>
+      <div class="row"><a class="btn btn-l" href="#storm" tabindex="-1">See the three rules</a><a class="btn btn-w" href="#inspect" tabindex="-1">Ask for an inspection</a></div>
+    </div></div>
+  </div>
+  <div class="slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1900&q=75" alt="A roofer inspecting the roof of a brick house" loading="lazy">
+    <div class="wrap"><div class="copy">
+      <p class="stars"><span class="pill">Houston heat</span></p>
+      <p class="h1">Damp attic? It may be the roof vents</p>
+      <p class="lead">Blocked vents trap hot, damp air and wear out shingles early. Answer three questions and see what your roof needs.</p>
+      <div class="row"><a class="btn btn-l" href="#quiz" tabindex="-1">Check my roof</a><a class="btn btn-w" href="tel:+14096658054" tabindex="-1">Call Alex</a></div>
+    </div></div>
+  </div>
+  <div class="tabs"><div class="wrap"><div class="tab-row" role="tablist" aria-label="Choose a slide">
+    <button role="tab" aria-selected="true" data-s="0"><b>Repairs and new roofs</b><span>Book or call</span><i><i></i></i></button>
+    <button role="tab" aria-selected="false" data-s="1"><b>Storm damage</b><span>Texas rules</span><i><i></i></i></button>
+    <button role="tab" aria-selected="false" data-s="2"><b>Roof vents</b><span>Three questions</span><i><i></i></i></button>
+    <button class="hp" type="button" id="hp" aria-label="Pause the slides"></button>
+  </div></div></div>
 </section>
 
 <div class="proof"><div class="wrap">
-  <div><b>5.0</b><span>Google rating, 51 reviews</span></div>
+  <div><b><span data-count="5" data-dec="1">5.0</span></b><span>Google rating</span></div>
+  <div><b><span data-count="51">51</span></b><span>Google reviews</span></div>
   <div><b>$6k–16k</b><span>Typical job, reported by 12 customers</span></div>
-  <div><b>Mon–Sat</b><span>9 AM to 6 PM</span></div>
-  <div><b>North Houston</b><span>Based in Greenwood Village</span></div>
+  <div><b>Mon–Sat</b><span>9 AM to 6 PM, North Houston</span></div>
 </div></div>
 
 <section id="services">
   <div class="wrap">
-    <div class="head"><h2>What Aguirres does</h2><p class="lead">From one leak to a full new roof. Every job starts with Alex looking at the roof and telling you what it needs.</p></div>
+    <div class="head" data-r><h2>What Aguirres does</h2><p class="lead">From one leak to a full new roof. Every job starts with Alex looking at the roof and telling you what it needs.</p></div>
     <div class="svc">
-      <a class="big" href="checkout.html" data-book><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1200&q=75" alt="Roofer checking shingles by hand"></div><div class="t"><h3>Roof tune-up</h3><p>One visit to reseal pipe boots and flashing, replace up to ten loose shingles and clear debris, with photos of the whole roof the same day.</p><p class="price">$249, book online <span class="tag">Sample price</span></p></div></a>
-      <a href="#inspect"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1633759593085-1eaeb724fc88?auto=format&fit=crop&w=900&q=75" alt="Old shingles being removed from a house"></div><div class="t"><h3>New roofs</h3><p>Full tear-off and replacement. Customers often mention how clean the crew leaves the yard.</p><p class="price">Priced after Alex sees the roof</p></div></a>
-      <a href="#inspect"><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=900&q=75" alt="A roofer inspecting the roof of a brick house"></div><div class="t"><h3>Leaks, vents and repairs</h3><p>Leaks, missing shingles and roof vents that let moisture build up in the attic.</p><p class="price">Priced after Alex sees the roof</p></div></a>
+      <a class="big" href="checkout.html" data-book data-r><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1200&q=75" alt="Roofer checking shingles by hand"></div><div class="t"><h3>Roof tune-up</h3><p>One visit to reseal pipe boots and flashing, replace up to ten loose shingles and clear debris, with photos of the whole roof the same day.</p><p class="price">$249, book online <span class="tag">Sample price</span></p></div></a>
+      <a href="#inspect" data-r><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1633759593085-1eaeb724fc88?auto=format&fit=crop&w=900&q=75" alt="Old shingles being removed from a house"></div><div class="t"><h3>New roofs</h3><p>Full tear-off and replacement. Customers often mention how clean the crew leaves the yard.</p><p class="price">Priced after Alex sees the roof</p></div></a>
+      <a href="#quiz" data-r><div class="pic"><img loading="lazy" src="https://images.unsplash.com/photo-1635424709870-cdc6e64f0e20?auto=format&fit=crop&w=900&q=75" alt="Two roofers measuring a shingle roof"></div><div class="t"><h3>Leaks, vents and repairs</h3><p>Leaks, missing shingles and roof vents that let moisture build up in the attic.</p><p class="price">Priced after Alex sees the roof</p></div></a>
     </div>
   </div>
 </section>
 
 <section class="ground" id="reviews">
+  <div class="wrap rv-head" data-r>
+    <div><h2>What customers say about Alex</h2><p class="lead">Short excerpts from Aguirres Google reviews. Read every review on Google.</p></div>
+    <div class="rv-score"><b>5.0</b><span aria-hidden="true">★★★★★</span><small>51 Google reviews</small><a class="btn sm" href="https://www.google.com/maps/place/?q=place_id:ChIJARzNU_StmW0Rgr3yQ4_GrlA">Read them on Google</a></div>
+  </div>
+  <div class="rv-belt" id="rvbelt"><div class="rv-track">
+    <figure><span class="st5" aria-label="5 stars">★★★★★</span><blockquote>“We recently got a new roof, and I couldn't be happier with the results!”</blockquote><figcaption><b>Yiannie K.</b> Google review</figcaption></figure>
+    <figure><span class="st5" aria-label="5 stars">★★★★★</span><blockquote>“Fair price too. I would recommend him to anyone”</blockquote><figcaption><b>The Shu</b> Google review, after a vent repair</figcaption></figure>
+    <figure><span class="st5" aria-label="5 stars">★★★★★</span><blockquote>“Two years later roof still looks fantastic and no issues.”</blockquote><figcaption><b>Google reviewer</b> After a six-month insurance claim</figcaption></figure>
+    <figure><span class="st5" aria-label="5 stars">★★★★★</span><blockquote>“Alex the owner very great person to talk … explain all repairs and price.”</blockquote><figcaption><b>Boris E.</b> Google review</figcaption></figure>
+  </div></div>
+  <div class="wrap rv-foot"><ul class="chips" data-r><li><b>7</b> reviews mention insurance claim help</li><li><b>5</b> mention an efficient crew</li><li><b>4</b> mention a thorough cleanup</li><li><b>2</b> mention finishing on time</li></ul><button class="pp" id="rvpp" type="button" aria-label="Pause the reviews"></button></div>
+</section>
+
+<section id="quiz">
   <div class="wrap two top">
-    <div>
-      <h2>Why North Houston homeowners call Alex</h2>
-      <p class="lead">Aguirres has a 5.0 rating from 51 Google reviews. These are the topics customers bring up most.</p>
-      <a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJARzNU_StmW0Rgr3yQ4_GrlA">Read the reviews on Google</a>
-    </div>
-    <ul class="themes">
-      <li><b>Help with insurance claims</b><span>Mentioned in 7 reviews. One family’s claim took six months to approve, and Alex stayed with them.</span></li>
-      <li><b>A crew that works fast</b><span>Mentioned in 5 reviews.</span></li>
-      <li><b>A clean yard afterward</b><span>Mentioned in 4 reviews.</span></li>
-      <li><b>Clear prices</b><span>Customers say Alex explains each repair and what it costs.</span></li>
-    </ul>
+    <div data-r><p class="kick">Roof check</p><h2>What does your roof need?</h2><p class="lead">Three quick questions. You get a straight answer and the fastest next step, whether that is a tune-up or a call to Alex.</p></div>
+    <form class="panel qz" id="qz" data-r>
+      <fieldset><legend>How old is the roof?</legend><div class="pills"><label><input type="radio" name="age" value="new" required>Under 10 years</label><label><input type="radio" name="age" value="mid">10 to 20 years</label><label><input type="radio" name="age" value="old">Over 20 years</label><label><input type="radio" name="age" value="unk">Not sure</label></div></fieldset>
+      <fieldset><legend>What do you notice?</legend><div class="pills"><label><input type="radio" name="see" value="none" required>Nothing yet</label><label><input type="radio" name="see" value="leak">A leak or ceiling stain</label><label><input type="radio" name="see" value="shingles">Missing or lifted shingles</label><label><input type="radio" name="see" value="damp">A hot or damp attic</label></div></fieldset>
+      <fieldset><legend>Was there a storm in the last few months?</legend><div class="pills"><label><input type="radio" name="storm" value="yes" required>Yes</label><label><input type="radio" name="storm" value="no">No</label></div></fieldset>
+      <button class="btn btn-l full">Show my answer</button>
+      <div class="qz-r" id="qzr" role="status" tabindex="-1" hidden></div>
+    </form>
   </div>
 </section>
 
 <section class="dark" id="storm">
   <div class="wrap two top">
-    <div>
+    <div data-r>
       <h2>Hail or wind damage? Know what a Texas roofer can do</h2>
       <p class="lead">Most Houston roof replacements start with a storm claim. These three rules protect you, whoever you hire.</p>
-      <img loading="lazy" src="https://images.unsplash.com/photo-1643225523483-e2c434191bba?auto=format&fit=crop&w=1000&q=75" alt="A roofer carrying shingles across a roof">
     </div>
-    <dl class="rules">
+    <dl class="rules" data-r>
       <div><dt>You pay your deductible</dt><dd>It is illegal in Texas for a roofer to waive, rebate or absorb it. Be careful with anyone who offers.</dd></div>
       <div><dt>A roofer can’t handle your claim for you</dt><dd>A roofer can document the damage and explain the repair. You, or a licensed public adjuster, deal with the insurance company.</dd></div>
       <div><dt>Texas doesn’t license roofers</dt><dd>So ask any roofer for proof of insurance and a written price before you sign.</dd></div>
@@ -70,19 +106,19 @@
 
 <section id="how">
   <div class="wrap">
-    <div class="head"><h2>How a job with Aguirres works</h2></div>
-    <ol class="steps3 three">
-      <li><b>Call or book</b><p>Call Alex, book a tune-up here, or send an inspection request.</p></li>
-      <li><b>Alex looks at the roof</b><p>He explains what he found, what it needs and the price, before any work starts.</p></li>
-      <li><b>The crew does the job</b><p>The work gets done. Customers often mention how clean the yard looks afterward.</p></li>
+    <div class="head" data-r><h2>How a job with Aguirres works</h2></div>
+    <ol class="steps3 three" data-r>
+      <li><span class="n">1</span><b>Call or book</b><p>Call Alex, book a tune-up here, or send an inspection request.</p></li>
+      <li><span class="n">2</span><b>Alex looks at the roof</b><p>He explains what he found, what it needs and the price, before any work starts.</p></li>
+      <li><span class="n">3</span><b>The crew does the job</b><p>The work gets done. Customers often mention how clean the yard looks afterward.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="ground" id="inspect">
   <div class="wrap two top">
-    <div><h2>Ask Alex to look at your roof</h2><p class="lead">For leaks, storm damage or an older roof. Tell him where the house is and what you noticed, and he calls you back.</p><p>Faster: call <a href="tel:+14096658054"><b>(409) 665-8054</b></a>, Monday to Saturday, 9 AM to 6 PM.</p></div>
-    <form class="panel" id="lead"><div class="fields">
+    <div data-r><h2>Ask Alex to look at your roof</h2><p class="lead">For leaks, storm damage or an older roof. Tell him where the house is and what you noticed, and he calls you back.</p><p>Faster: call <a href="tel:+14096658054"><b>(409) 665-8054</b></a>, Monday to Saturday, 9 AM to 6 PM.</p></div>
+    <form class="panel" id="lead" data-r><div class="fields">
       <label>Your name<input name="n" required autocomplete="off"></label>
       <label>Phone<input name="p" required autocomplete="off" inputmode="tel"></label>
       <label>ZIP code of the house<input name="a" required autocomplete="off" inputmode="numeric" pattern="[0-9]{5}" placeholder="77093"></label>
@@ -94,8 +130,8 @@
 
 <section id="questions">
   <div class="wrap two top">
-    <h2>Roof questions from Houston homeowners</h2>
-    <div>
+    <h2 data-r>Roof questions from Houston homeowners</h2>
+    <div data-r>
       <details><summary>Do I need a permit for a new roof?</summary><p>Houston requires a city permit for nearly every re-roof. Ask who pulls it, and make sure it is on the written price.</p></details>
       <details><summary>What does a new roof cost?</summary><p>Customers on Google report that most Aguirres jobs land between $6,000 and $16,000. Size, pitch and the number of old layers move the price most. Alex gives you the real price after he sees the roof.</p></details>
       <details><summary>Is the tune-up enough for an old roof?</summary><p>Not always. If the roof is worn out, you should hear that before any work starts.</p></details>
@@ -109,8 +145,29 @@
 <footer id="foot"></footer>
 <script>
 Demo.track('roofing','visit');
+var PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4"/></svg>',PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19 12z" fill="currentColor"/></svg>';
+/* Hero slides: play by themselves, stop on hover or focus, swipe on phones */
+(function(){var h=document.getElementById('hero'),sl=h.querySelectorAll('.slide'),tb=h.querySelectorAll('[data-s]'),hp=document.getElementById('hp'),i=0,T=6500,t0=performance.now(),run=!RM,hov=false;
+function w(){return (parseFloat(tb[i].querySelector('i i').style.width)||0)/100*T}
+function show(k){i=(k+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i);s.querySelectorAll('a').forEach(function(a){if(j===i)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1')})});tb.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.querySelector('i i').style.width=j<i?'100%':'0'});t0=performance.now()}
+function draw(){hp.innerHTML=run?PAUSE:PLAY;hp.setAttribute('aria-label',run?'Pause the slides':'Play the slides')}
+tb.forEach(function(b){b.onclick=function(){show(+b.dataset.s)}});hp.onclick=function(){run=!run;draw();t0=performance.now()-w()};
+h.addEventListener('mouseenter',function(){hov=true});h.addEventListener('mouseleave',function(){hov=false;t0=performance.now()-w()});h.addEventListener('focusin',function(){hov=true});h.addEventListener('focusout',function(){hov=false;t0=performance.now()-w()});
+var x0=null;h.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null});
+(function tick(n){if(run&&!hov&&!document.hidden){var p=Math.min(1,(n-t0)/T);tb[i].querySelector('i i').style.width=p*100+'%';if(p>=1)show(i+1)}requestAnimationFrame(tick)})(performance.now());draw();})();
+/* Reviews belt */
+(function(){var b=document.getElementById('rvbelt'),p=document.getElementById('rvpp'),t=b.querySelector('.rv-track'),on=!RM;t.innerHTML+=t.innerHTML.replace(/<figure>/g,'<figure aria-hidden="true">');
+function d(){p.innerHTML=on?PAUSE:PLAY;p.setAttribute('aria-label',on?'Pause the reviews':'Play the reviews');b.classList.toggle('paused',!on)}p.onclick=function(){on=!on;d()};d();})();
+/* Roof check */
+(function(){var q=document.getElementById('qz'),r=document.getElementById('qzr');q.onsubmit=function(e){e.preventDefault();var a=q.elements.age.value,s=q.elements.see.value,st=q.elements.storm.value,h,t,c;
+if(s==='leak'){h='Call Alex today';t='A leak gets worse with every rain and can damage the ceiling and insulation. Put a bucket under it and call.';c='<a class="btn btn-l" href="tel:+14096658054">Call (409) 665-8054</a>'}
+else if(st==='yes'||s==='shingles'){h='Get the roof inspected';t='After a storm, damage is often hard to see from the ground. Take photos from the yard, then ask Alex to look before you call your insurer.';c='<a class="btn btn-l" href="#inspect">Ask for an inspection</a>'}
+else if(a==='old'){h='Plan for a new roof';t='Shingle roofs in Houston heat often need replacing at around 20 years. Ask Alex for a written price, so you can plan instead of rushing after a storm.';c='<a class="btn btn-l" href="#inspect">Ask for an inspection</a>'}
+else if(s==='damp'){h='A tune-up with a vent check';t='A hot or damp attic often points to blocked or broken vents. A tune-up plus the vent check covers it in one visit.';c='<a class="btn btn-l" href="checkout.html" data-book>Book a tune-up</a>'}
+else{h='A tune-up keeps it that way';t='Sealing pipe boots and flashing and replacing a few loose shingles stops small problems before they turn into leaks.';c='<a class="btn btn-l" href="checkout.html" data-book>Book a $249 tune-up</a>'}
+r.innerHTML='<b>'+h+'</b><p>'+t+'</p>'+c;r.hidden=false;r.focus();Demo.track('roofing','product',{item:'Roof check: '+h});wireBook(r)}})();
 var f=document.getElementById('lead');f.onsubmit=function(e){e.preventDefault();var a=f.elements.a.value,w=f.elements.w.value;Demo.track('roofing','lead',{item:w+', '+a});
-f.innerHTML='<h3 tabindex="-1">Your demo request is in</h3><p style="margin:12px 0 18px">On the live site, Alex would get a text right now with the ZIP code and what you noticed, and call you back.</p><a class="btn btn-l" href="checkout.html" id="b2">Book a tune-up too</a>';
-f.firstChild.focus();document.getElementById('b2').onclick=function(e){e.preventDefault();document.querySelector('[data-book]').click()};Demo.strip('roofing','lead')};
+f.innerHTML='<h3 tabindex="-1">Your demo request is in</h3><p style="margin:12px 0 18px">On the live site, Alex would get a text right now with the ZIP code and what you noticed, and call you back.</p><a class="btn btn-l" href="checkout.html" data-book>Book a tune-up too</a>';
+f.firstChild.focus();wireBook(f);Demo.strip('roofing','lead')};
 </script>
 </body></html>
